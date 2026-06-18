@@ -1,0 +1,20 @@
+{
+  "name": "easy-read-generator-server",
+  "version": "1.0.0",
+  "description": "Server for Easy Read generator - Anthropic backend and GitHub OAuth",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "docx": "^8.4.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "node-fetch": "^2.6.9"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
