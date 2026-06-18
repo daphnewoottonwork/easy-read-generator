@@ -1,0 +1,394 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.app{max-width:680px;margin:0 auto;padding:1.5rem 0;font-family:var(--font-sans)}
+.step{display:none}.step.active{display:block}
+.phase-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+h2.section-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:.25rem}
+.section-desc{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem;line-height:1.6}
+.field-group{margin-bottom:1.25rem}
+.field-label{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.4rem;display:block}
+.field-hint{font-size:12px;color:var(--color-text-secondary);margin-bottom:.4rem;line-height:1.5}
+textarea,input[type=text]{width:100%;font-family:var(--font-sans);font-size:14px}
+textarea{resize:vertical;min-height:80px}
+.radio-group{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.radio-option{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;transition:border-color .15s}
+.radio-option:hover{border-color:var(--color-border-secondary)}
+.radio-option input{margin-top:3px;flex-shrink:0}
+.radio-option-body{flex:1}
+.radio-option-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.radio-option-sub{font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:5px}
+.radio-option-eg{font-size:11px;color:var(--color-text-tertiary);font-style:italic;line-height:1.5}
+.radio-option.selected{border-color:var(--color-border-primary);background:var(--color-background-secondary)}
+.tag-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tag{padding:6px 12px;border:.5px solid var(--color-border-tertiary);border-radius:20px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);transition:all .15s;user-select:none}
+.tag:hover{border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+.tag.active{border-color:var(--color-border-primary);background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;background:transparent;color:var(--color-text-primary);font-family:var(--font-sans);transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--color-text-primary);color:var(--color-background-primary);border-color:transparent}
+.btn-primary:hover{opacity:.88;background:var(--color-text-primary)}
+.btn-row{display:flex;gap:10px;margin-top:1.5rem;align-items:center}
+.progress-bar{height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:2rem}
+.progress-fill{height:100%;background:var(--color-text-primary);border-radius:2px;transition:width .3s}
+.generating{text-align:center;padding:3rem 1rem}
+.spin{display:inline-block;font-size:32px;animation:spin 2s linear infinite;margin-bottom:1rem}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.generating p{font-size:15px;color:var(--color-text-secondary);line-height:1.7}
+.error-msg{font-size:12px;color:var(--color-text-danger);margin-top:4px}
+.review-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:13px;line-height:1.8}
+.review-row{display:flex;gap:8px;border-bottom:.5px solid var(--color-border-tertiary);padding:6px 0}
+.review-key{color:var(--color-text-secondary);min-width:140px;flex-shrink:0}
+.success-box{background:var(--color-background-success);border:.5px solid var(--color-border-success);border-radius:var(--border-radius-lg);padding:1.5rem;text-align:center}
+.success-box .big-icon{font-size:48px;margin-bottom:.75rem}
+.success-box h3{font-size:16px;font-weight:500;color:var(--color-text-success);margin-bottom:.5rem}
+.success-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1rem}
+.note-box{margin-top:1.5rem;padding:1rem 1.25rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+</style>
+
+<h2 class="sr-only">Easy Read and Social Story generator — Endeavour Foundation</h2>
+<div class="app">
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:20%"></div></div>
+
+  <!-- Step 1 -->
+  <div class="step active" id="step1">
+    <div class="phase-label">Step 1 of 4</div>
+    <h2 class="section-title">What kind of document is this?</h2>
+    <p class="section-desc">Choose the format that best fits what you need. Each produces a different kind of content.</p>
+
+    <div class="field-group">
+      <span class="field-label">Document type</span>
+      <div class="radio-group" id="doc-type-group">
+
+        <label class="radio-option" onclick="selectR('doc-type-group',this)">
+          <input type="radio" name="doctype" value="easy_read">
+          <div class="radio-option-body">
+            <div class="radio-option-title">Easy Read</div>
+            <div class="radio-option-sub">Explains a topic using plain language, short sentences, and pictures. Written in third person or "you". Each sentence has its own image. Good for explaining services, rights, processes, or health information.</div>
+            <div class="radio-option-eg">e.g. "What is an Individual Support Plan?", "Going to the doctor", "Your rights as an NDIS participant", "What is dementia?"</div>
+          </div>
+        </label>
+
+        <label class="radio-option" onclick="selectR('doc-type-group',this)">
+          <input type="radio" name="doctype" value="social_story">
+          <div class="radio-option-body">
+            <div class="radio-option-title">Social story</div>
+            <div class="radio-option-sub">Written in first person ("I") to help a specific person understand a situation they are about to face. Describes what will happen, how others feel, and what they can do. Good for preparing someone for a new experience, change, or routine.</div>
+            <div class="radio-option-eg">e.g. "I am getting a new support worker", "My morning routine at work", "I am going to the hospital for a check-up", "I am moving to a new home"</div>
+          </div>
+        </label>
+
+        <label class="radio-option" onclick="selectR('doc-type-group',this)">
+          <input type="radio" name="doctype" value="narrative">
+          <div class="radio-option-body">
+            <div class="radio-option-title">Story-based Easy Read</div>
+            <div class="radio-option-sub">Starts with a short story about a fictional character going through the same situation, then moves into plain factual information. The story makes the topic easier to connect with before the information is introduced. Good for sensitive or emotionally complex topics.</div>
+            <div class="radio-option-eg">e.g. "Understanding grief when someone dies", "When a pet is very sick", "Understanding big feelings", "When things change at home"</div>
+          </div>
+        </label>
+
+        <label class="radio-option" onclick="selectR('doc-type-group',this)">
+          <input type="radio" name="doctype" value="hybrid">
+          <div class="radio-option-body">
+            <div class="radio-option-title">Easy Read with personal guidance sections</div>
+            <div class="radio-option-sub">Combines information sections (written as "you" or third person) with personal first-person sections where the person is guided through what they can say or do. Good for topics where the person needs both information and practical prompts.</div>
+            <div class="radio-option-eg">e.g. "Sexual consent and the law", "Making a complaint", "Talking to your doctor about pain", "Your advance care plan"</div>
+          </div>
+        </label>
+
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Who is this for?</label>
+      <span class="field-hint">Select all that apply. This shapes vocabulary, sentence length, and reading level.</span>
+      <div class="tag-group" id="audience-tags">
+        <span class="tag" onclick="toggleTag(this)">Adults with intellectual disability</span>
+        <span class="tag" onclick="toggleTag(this)">Young people (teens)</span>
+        <span class="tag" onclick="toggleTag(this)">People with Down syndrome</span>
+        <span class="tag" onclick="toggleTag(this)">People with autism</span>
+        <span class="tag" onclick="toggleTag(this)">Limited literacy</span>
+        <span class="tag" onclick="toggleTag(this)">Complex communication needs</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Will a support worker or carer read this with the person?</label>
+      <div class="radio-group" id="support-group">
+        <label class="radio-option" onclick="selectR('support-group',this)"><input type="radio" name="support" value="yes"><div class="radio-option-body"><div class="radio-option-title">Yes — usually read together</div></div></label>
+        <label class="radio-option" onclick="selectR('support-group',this)"><input type="radio" name="support" value="no"><div class="radio-option-body"><div class="radio-option-title">No — the person will use it independently</div></div></label>
+        <label class="radio-option" onclick="selectR('support-group',this)"><input type="radio" name="support" value="both"><div class="radio-option-body"><div class="radio-option-title">Both situations</div></div></label>
+      </div>
+    </div>
+
+    <div class="btn-row"><button class="btn btn-primary" onclick="go(2)">Next ↗</button></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" id="step2">
+    <div class="phase-label">Step 2 of 4</div>
+    <h2 class="section-title">Topic and context</h2>
+    <p class="section-desc">The more detail you provide here, the better the content will be. Only the topic is required.</p>
+    <div class="field-group">
+      <label class="field-label" for="topic">Topic or document title</label>
+      <span class="field-hint">e.g. "Going to the doctor", "What is a Support Plan?", "Pets and euthanasia", "What happens when someone dies"</span>
+      <input type="text" id="topic" placeholder="Enter the topic...">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="purpose">Purpose of this document</label>
+      <span class="field-hint">What should the person know, feel, or be able to do after reading?</span>
+      <textarea id="purpose" placeholder="e.g. Help the person understand what euthanasia means so they feel less confused and have words to use when talking to their support worker."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="context">Background context (optional)</label>
+      <span class="field-hint">Setting, situation, or what prompted this resource being needed.</span>
+      <textarea id="context" placeholder="e.g. A person we support has a very unwell pet. Their team wants a resource to help explain euthanasia and grief in a compassionate way."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Tone</label>
+      <div class="tag-group" id="tone-tags">
+        <span class="tag" onclick="toggleTag(this)">Warm and compassionate</span>
+        <span class="tag" onclick="toggleTag(this)">Informative and clear</span>
+        <span class="tag" onclick="toggleTag(this)">Empowering and positive</span>
+        <span class="tag" onclick="toggleTag(this)">Calm and reassuring</span>
+        <span class="tag" onclick="toggleTag(this)">Celebratory</span>
+        <span class="tag" onclick="toggleTag(this)">Matter-of-fact</span>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn" onclick="go(1)">← Back</button><button class="btn btn-primary" onclick="go(3)">Next ↗</button></div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step" id="step3">
+    <div class="phase-label">Step 3 of 4</div>
+    <h2 class="section-title">Key messages and structure</h2>
+    <p class="section-desc">The best Easy Reads follow a clear arc and acknowledge the person's feelings alongside giving information.</p>
+    <div class="field-group">
+      <label class="field-label" for="key-messages">Key messages (one per line)</label>
+      <span class="field-hint">3–5 messages. Include emotional messages as well as factual ones — both matter.</span>
+      <textarea id="key-messages" style="min-height:130px" placeholder="1. It is okay to feel sad when a pet is very sick.&#10;2. Euthanasia is when a vet helps a pet die peacefully.&#10;3. This is a kind choice when a pet is suffering.&#10;4. All feelings after a pet dies are okay.&#10;5. You do not have to go through this alone."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Sections to include</label>
+      <div class="tag-group" id="sections-tags">
+        <span class="tag active" onclick="toggleTag(this)">What this is about</span>
+        <span class="tag active" onclick="toggleTag(this)">What will happen</span>
+        <span class="tag active" onclick="toggleTag(this)">How you might feel</span>
+        <span class="tag" onclick="toggleTag(this)">What you can do</span>
+        <span class="tag" onclick="toggleTag(this)">Who can help</span>
+        <span class="tag active" onclick="toggleTag(this)">What to remember</span>
+        <span class="tag" onclick="toggleTag(this)">Your rights</span>
+        <span class="tag" onclick="toggleTag(this)">Questions you can ask</span>
+        <span class="tag" onclick="toggleTag(this)">What happens next</span>
+        <span class="tag" onclick="toggleTag(this)">Word list</span>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="complex-terms">Terms that need a word list definition (optional)</label>
+      <span class="field-hint">Any unavoidable technical or clinical words. Separate with commas.</span>
+      <input type="text" id="complex-terms" placeholder="e.g. euthanasia, cremation, Individual Support Plan">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="avoid">Handle sensitively or avoid (optional)</label>
+      <textarea id="avoid" placeholder="e.g. Avoid graphic descriptions. The person has experienced recent bereavement."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="person-name">Person's name (optional)</label>
+      <span class="field-hint">For social stories: the person this document is written for. For story-based Easy Reads: the name of the fictional character. Leave blank to use "I" or a default name.</span>
+      <input type="text" id="person-name" placeholder="e.g. Jordan">
+    </div>
+    <div class="btn-row"><button class="btn" onclick="go(2)">← Back</button><button class="btn btn-primary" onclick="go(4)">Next ↗</button></div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step" id="step4">
+    <div class="phase-label">Step 4 of 4</div>
+    <h2 class="section-title">Review and generate</h2>
+    <p class="section-desc">Check your details, then generate. The document downloads as a Word file using the Endeavour Foundation Easy Read template.</p>
+    <div class="review-box" id="review-summary"></div>
+    <div id="step4-error" class="error-msg" style="display:none;margin-bottom:1rem"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="go(3)">← Back</button>
+      <button class="btn btn-primary" onclick="generate()"><i class="ti ti-sparkles" aria-hidden="true"></i> Generate Easy Read ↗</button>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step" id="step5">
+    <div class="generating">
+      <div class="spin"><i class="ti ti-loader-2" aria-hidden="true"></i></div>
+      <p id="gen-status">Writing your Easy Read...</p>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin-top:.75rem">This usually takes 20–40 seconds</p>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step" id="step6">
+    <div class="success-box">
+      <div class="big-icon">✅</div>
+      <h3 id="done-title">Your Easy Read is ready</h3>
+      <p>Generated using the Endeavour Foundation Easy Read template. Image placeholders are sized and positioned correctly — replace with Widgit, Boardmaker, or real photos before sharing.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:1rem">
+        <button class="btn btn-primary" onclick="downloadFile()"><i class="ti ti-download" aria-hidden="true"></i> Download Word document ↗</button>
+        <button class="btn" onclick="startOver()"><i class="ti ti-refresh" aria-hidden="true"></i> Create another</button>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong style="color:var(--color-text-primary)">Before sharing:</strong><br>
+      Replace all image placeholders with real picture symbols (Widgit, Boardmaker, or photos relevant to each sentence).<br>
+      Review sentences against the person's communication profile and preferred vocabulary.<br>
+      For social stories, have someone who knows the person check the tone and accuracy before use.
+    </div>
+  </div>
+</div>
+
+<script>
+const state={docType:'',audience:[],support:'',topic:'',purpose:'',context:'',tones:[],keyMessages:'',sections:[],complexTerms:'',avoid:'',personName:''};
+
+function selectR(gid,el){document.querySelectorAll('#'+gid+' .radio-option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+function toggleTag(el){el.classList.toggle('active')}
+function getTags(id){return Array.from(document.querySelectorAll('#'+id+' .tag.active')).map(t=>t.textContent.trim())}
+function getRadio(name){const e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:''}
+
+function go(n){
+  if(n===2){state.docType=getRadio('doctype');state.audience=getTags('audience-tags');state.support=getRadio('support')}
+  if(n===3){state.topic=document.getElementById('topic').value.trim();state.purpose=document.getElementById('purpose').value.trim();state.context=document.getElementById('context').value.trim();state.tones=getTags('tone-tags')}
+  if(n===4){
+    state.keyMessages=document.getElementById('key-messages').value.trim();
+    state.sections=getTags('sections-tags');
+    state.complexTerms=document.getElementById('complex-terms').value.trim();
+    state.avoid=document.getElementById('avoid').value.trim();
+    state.personName=document.getElementById('person-name').value.trim();
+    buildReview();
+  }
+  ['step1','step2','step3','step4','step5','step6'].forEach((s,i)=>document.getElementById(s).classList.toggle('active',i===n-1));
+  document.getElementById('progress').style.width=[20,40,60,80,95,100][n-1]+'%';
+}
+
+function buildReview(){
+  const tl={easy_read:'Easy Read',social_story:'Social story',narrative:'Story-based Easy Read',hybrid:'Easy Read with personal guidance sections'};
+  const rows=[
+    ['Type',tl[state.docType]||'Not selected'],
+    ['Audience',state.audience.length?state.audience.join(', '):'Not specified'],
+    ['Topic',state.topic||'Not entered'],
+    ['Purpose',state.purpose||'Not entered'],
+    ['Sections',state.sections.length?state.sections.join(', '):'None selected'],
+    ['Key messages',state.keyMessages?state.keyMessages.split('\n').filter(l=>l.trim()).length+' messages':'None'],
+    state.complexTerms?['Word list terms',state.complexTerms]:null,
+    state.personName?['Person name',state.personName]:null
+  ].filter(Boolean);
+  document.getElementById('review-summary').innerHTML=rows.map(([k,v])=>`<div class="review-row"><span class="review-key">${k}</span><span>${v}</span></div>`).join('');
+}
+
+async function generate(){
+  const err=document.getElementById('step4-error');
+  if(!state.topic){err.style.display='block';err.textContent='Please go back and enter a topic.';return}
+  if(!state.keyMessages){err.style.display='block';err.textContent='Please go back and add at least one key message.';return}
+  err.style.display='none';
+  go(5);
+
+  const typeInstr={
+    easy_read:'Write as an Easy Read. Use second person "you" or third person. Informational, clear, accessible.',
+    social_story:`Write as a first-person social story using "I" statements throughout. Follow Carol Gray social story standards: use mostly descriptive sentences (what happens in this situation), perspective sentences (what others think or feel), and affirmative sentences (what I can do or remember). Ratio: 2-3 descriptive/perspective sentences per 1 affirmative. Avoid directive sentences unless essential. The narrative voice must feel genuinely personal and self-affirming, not instructional.`,
+    narrative:`Begin with a short story about a fictional character${state.personName?' named '+state.personName:''} facing this situation (2-3 sections). Use warm, human storytelling in short sentences. Then transition to factual Easy Read sections that explain the topic directly. The story introduces the emotional experience; the information sections provide understanding.`,
+    hybrid:'Begin with third-person or second-person "you" information sections. Transition to first-person "I" guidance sections for the practical parts.'
+  }[state.docType]||'Write as an Easy Read.';
+
+  const wordListInstr=state.complexTerms
+    ?`The document must use these terms: ${state.complexTerms}. Include them in the word_list array with plain-language definitions. Bold the term on its FIRST appearance in content using **term** syntax.`
+    :'Only include a word_list if the content genuinely requires a term that cannot be replaced with a simpler word.';
+
+  const prompt=`You are an expert in Easy Read, social stories, and accessible communication for people with intellectual disability. You follow Australian best-practice standards including Inclusion Australia Easy Read guidelines and Carol Gray social story standards.
+
+${typeInstr}
+
+TOPIC: ${state.topic}
+PURPOSE: ${state.purpose||'Inform and support the person'}
+CONTEXT: ${state.context||'General disability support setting, Endeavour Foundation'}
+AUDIENCE: ${state.audience.join(', ')||'Adults with intellectual disability'}
+TONE: ${state.tones.join(', ')||'Warm and clear'}
+KEY MESSAGES (all must be addressed):
+${state.keyMessages}
+SECTIONS TO INCLUDE: ${state.sections.join(', ')}
+${state.avoid?'HANDLE SENSITIVELY: '+state.avoid:''}
+${state.personName&&state.docType!=='narrative'?`The person's name is ${state.personName}. Use their name in first-person sections.`:''}
+
+STRICT WRITING RULES:
+1. One idea per sentence only.
+2. Aim for 8 words. Hard maximum 12 words per sentence.
+3. Use the simplest possible word. Replace any technical word with an everyday one unless it must be defined.
+4. Active voice only. Never passive.
+5. Positive framing — say what IS or WILL happen.
+6. Section headings: plain noun phrase, 4 words maximum.
+7. Bold a complex term on its FIRST use only, using **term** syntax.
+8. Include emotional validation sentences — short sentences that name and normalise feelings — wherever emotionally relevant. These go in their own block with type "validation".
+9. Group 1–3 closely related sentences into a single block sharing one image. Do not put every sentence in its own block.
+10. Output document content only. No meta-commentary.
+
+${wordListInstr}
+
+OUTPUT: valid JSON only. No markdown. No explanation.
+
+{
+  "title": "plain document title",
+  "intro_sentence": "one welcoming sentence saying what this document is about",
+  "sections": [
+    {
+      "heading": "section heading max 4 words",
+      "blocks": [
+        {"type":"content","emoji":"🏥","sentences":["sentence one.","sentence two."]},
+        {"type":"validation","emoji":"💙","sentences":["This can feel very hard.","All feelings are okay."]}
+      ]
+    }
+  ],
+  "word_list": [
+    {"term":"euthanasia","definition":"means a vet helps a pet die peacefully so it does not suffer."}
+  ],
+  "closing_sentence": "one warm affirming closing sentence",
+  "footer_org": "Endeavour Foundation"
+}
+
+Block types: "content" for information blocks with an image placeholder, "validation" for emotional acknowledgement (italicised, no image). Generate 2–5 blocks per section. Use emoji that clearly illustrate each concept.`;
+
+  const statuses=['Writing your Easy Read...','Applying best-practice ID standards...','Structuring the narrative arc...','Adding emotional validation...','Building the document...','Almost ready...'];
+  let si=0;
+  const statusEl=document.getElementById('gen-status');
+  const iv=setInterval(()=>{si=(si+1)%statuses.length;statusEl.textContent=statuses[si]},5000);
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    clearInterval(iv);
+    const data=await res.json();
+    const raw=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const doc=JSON.parse(clean);
+    statusEl.textContent='Generating Word document...';
+    sendPrompt(`__GENERATE_DOCX__${JSON.stringify(doc)}`);
+  }catch(e){
+    clearInterval(iv);
+    go(4);
+    document.getElementById('step4-error').style.display='block';
+    document.getElementById('step4-error').textContent='Something went wrong. Please try again. ('+e.message+')';
+  }
+}
+
+function startOver(){
+  ['doctype','support'].forEach(n=>{const e=document.querySelector('input[name="'+n+'"]:checked');if(e)e.checked=false});
+  document.querySelectorAll('.radio-option').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('.tag').forEach(t=>{
+    const defaults=['What this is about','What will happen','How you might feel','What to remember'];
+    t.classList.toggle('active',defaults.includes(t.textContent.trim()));
+  });
+  ['topic','purpose','context','key-messages','complex-terms','avoid','person-name'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  go(1);
+}
+
+function downloadFile(){
+  if(window._downloadUrl){const a=document.createElement('a');a.href=window._downloadUrl;a.download=window._downloadName||'easy_read.docx';a.click()}
+}
+</script>
